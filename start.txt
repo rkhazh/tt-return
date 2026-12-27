@@ -1,0 +1,5 @@
+Помоги мне вернуться в учёбу в AI Talent Hub. Если tt-return ещё нет, установи его через skills.sh для текущего агента. Замени AGENT на его ID (например, codex или claude-code).
+
+npx --yes skills@1.12.2 add rkhazh/tt-return@e86b1ad7be40de1468c17e8d66fc34e79637957f -g --skill tt-return -a AGENT -y
+
+Сразу примени skills/tt-return/SKILL.md из этой версии в чате. Если установка недоступна, прочитай файл на GitHub. Вход в Talent Track подтвержу в браузере. Только читай данные. Что мне сделать в первую очередь?

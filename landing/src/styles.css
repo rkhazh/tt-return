@@ -1,0 +1,193 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
+@import "@fontsource/ibm-plex-mono/cyrillic-500.css";
+
+:root {
+  font-family: "Inter Variable", Arial, sans-serif;
+  color: #121217;
+  background: #f6f6f7;
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; }
+body, p, h1 { margin: 0; }
+
+main {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-block: 3rem calc(3rem + min(4vw, 4rem));
+  padding-inline: max(15.67vw, 50vw - 32rem) 27vw;
+}
+
+/* The contours and route are vector traces of the original 463 × 1058 artwork. */
+.map {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(31.14vw, 35rem);
+  aspect-ratio: 463 / 1058;
+  background: url("./route.svg") center / contain no-repeat,
+              url("./contours.svg") center / contain no-repeat;
+  color: #fc5719;
+}
+
+.map svg {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  height: auto;
+}
+
+/* Icon centres relative to the two ends of the route. */
+.compass { width: 15.1%; left: 77.1%; top: 30.91%; }
+.origin { width: 5.3%; left: 20.4%; top: 63.1%; }
+
+.intro {
+  width: min(100%, 55rem);
+  font-size: clamp(1.125rem, 1.52vw, 1.375rem);
+}
+
+.brand {
+  font: 500 clamp(.875rem, 1.12vw, 1rem)/1.4 "IBM Plex Mono", monospace;
+  color: #696972;
+  letter-spacing: .055em;
+}
+
+h1 {
+  margin: .27em 0 .36em -.04em;
+  font-size: clamp(2.25rem, 4.36vw, 4.06rem);
+  font-weight: 660;
+  line-height: 1.1;
+  letter-spacing: -.045em;
+  word-spacing: .025em;
+  text-wrap: balance;
+}
+
+.description {
+  color: #38383f;
+  line-height: 1.52;
+  letter-spacing: -.016em;
+  text-wrap: pretty;
+  max-width: 30em;
+}
+
+.description span { display: block; }
+
+button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: .5em;
+  min-height: 3.375rem;
+  width: min(17rem, 100%);
+  margin-top: clamp(1.5rem, 2.15vw, 2rem);
+  padding: .6em .75em;
+  background: #f95312;
+  color: white;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.024em;
+  cursor: pointer;
+  transition: background-color .15s;
+}
+
+button svg {
+  flex: none;
+  font-size: 1.32em;
+}
+
+.copy-icon { transform: scaleX(-1); }
+@media (hover: hover) {
+  button:hover { background: #e64b0e; }
+}
+button:active { background: #cd4007; }
+
+:focus-visible {
+  outline: 3px solid #282830;
+  outline-offset: 5px;
+}
+
+.manual {
+  display: block;
+  max-width: min(32rem, 95%);
+  margin-top: 1.5rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 8rem;
+  margin-top: .75rem;
+  padding: .75rem;
+  resize: vertical;
+  font: inherit;
+}
+
+@media (max-width: 62rem) {
+  main { padding-inline: 6vw 26vw; }
+  h1 { font-size: 5.1vw; }
+}
+
+@media (max-width: 46rem), (max-aspect-ratio: 4/5) {
+  main {
+    --map-height: clamp(18rem, 61svh, 42rem);
+    padding: calc(var(--map-height) * .46) 7vw 3rem;
+  }
+
+  .map {
+    width: auto;
+    height: var(--map-height);
+    top: 0;
+    transform: translateY(-19%);
+  }
+
+  h1 {
+    margin-block: .35em .45em;
+    font-size: clamp(2rem, 10.5vw, 3.5rem);
+  }
+
+  .intro { font-size: clamp(1.0625rem, 3.3vw, 1.25rem); }
+  .description span { display: inline; }
+  button {
+    margin-top: 1.45em;
+    min-height: 3.25rem;
+    width: min(16.5rem, 100%);
+  }
+}
+
+@media (max-width: 46rem) and (max-height: 40rem) {
+  main { padding-bottom: 1rem; }
+  h1 { font-size: 10.8vw; }
+  .intro { font-size: 1.0625rem; }
+  button { margin-top: 1em; }
+}
+
+@media (max-width: 30rem) and (max-height: 32rem) {
+  main { --map-height: 15rem; }
+}
+
+@media (min-width: 30rem) and (max-width: 46rem) and (max-height: 30rem) {
+  main {
+    padding: 1rem 20vw 1rem 5vw;
+  }
+  .map { width: 21vw; height: auto; top: 50%; transform: translateY(-50%); }
+  h1 { font-size: 5.65vw; }
+  .intro { font-size: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button { transition: none; }
+}
