@@ -58,7 +58,7 @@ export function App() {
           Скопируй промпт и&nbsp;вставь его в&nbsp;чат с&nbsp;ИИ‑агентом.{" "}
           <span>
             Он проверит курсы, практику и&nbsp;сроки в&nbsp;Talent&nbsp;Track
-            и&nbsp;подскажет, что сделать в&nbsp;первую&nbsp;очередь.
+            и&nbsp;подскажет, что ты мог пропустить и&nbsp;как это наверстать.
           </span>
         </p>
         <CopyPrompt />
